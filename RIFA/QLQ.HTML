@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>🏆 Vagasorteo - ¡Participa y Gana!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 50px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700);
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: #cccccc;
+            font-weight: 300;
+        }
+
+        .rifa-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.1);
+        }
+
+        .info-card h3 {
+            color: #ffd700;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #e0e0e0;
+            font-weight: 400;
+        }
+
+        .info-card strong {
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .payment-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .payment-section h2 {
+            color: #ffd700;
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .payment-section > p {
+            font-size: 1.2rem;
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .payment-method {
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .payment-method {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+            border: 1px solid #444;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .payment-method:hover {
+            transform: scale(1.02);
+            border-color: #ffd700;
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.1);
+        }
+
+        .payment-method h4 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .payment-method .number {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 20px 0;
+            background: linear-gradient(135deg, #333 0%, #222 100%);
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            border: 1px solid #555;
+            color: #ffd700;
+            letter-spacing: 1px;
+        }
+
+        .payment-method .bank {
+            font-size: 1.2rem;
+            color: #cccccc;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .payment-method p {
+            color: #aaaaaa;
+            font-size: 1rem;
+        }
+
+        .important-note {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+            border: 1px solid #555;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .important-note p {
+            color: #ffd700;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .prizes-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .prizes-section h2 {
+            color: #ffd700;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .prize-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .prize-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+            border: 1px solid #444;
+            border-radius: 15px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .prize-item:hover {
+            transform: scale(1.05);
+            border-color: #ffd700;
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.1);
+        }
+
+        .prize-item .position {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .prize-item .amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .contact-section h2 {
+            color: #ffd700;
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .contact-section > p {
+            font-size: 1.2rem;
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            padding: 25px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+            border: 1px solid #444;
+            color: white;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: scale(1.02);
+            border-color: #ffd700;
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.1);
+        }
+
+        .contact-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .contact-item p {
+            font-size: 1.1rem;
+            color: #cccccc;
+            font-weight: 400;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #000000;
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.4);
+            background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #666666;
+            font-size: 1rem;
+            padding: 30px;
+            border-top: 1px solid #333;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .info-card, .payment-section, .prizes-section, .contact-section {
+                padding: 25px;
+            }
+            
+            .payment-methods, .prize-list, .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ffd700;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffed4e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏆 Vagasorteo</h1>
+            <p>Participa en nuestro sorteo exclusivo y gana un premio extraordinario</p>
+        </div>
+
+        <!-- Información de la Rifa -->
+        <div class="rifa-info">
+            <div class="info-card">
+                <h3>📅 Fecha del Sorteo</h3>
+                <p>El sorteo se realizará el próximo <strong>15 de Diciembre, 2024</strong> a las 8:00 PM en nuestras oficinas principales</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>💰 Precio del Boleto</h3>
+                <p>Cada boleto tiene un valor de <strong>$10 USD</strong> o su equivalente en moneda local. Pago único por participación</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🎫 Boletos Disponibles</h3>
+                <p>Se venderán <strong>1000 boletos</strong> numerados del 001 al 1000. Garantizamos transparencia total en el proceso</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🏆 Premio Principal</h3>
+                <p>Se entregará un premio principal de <strong>$5,000 USD</strong> al ganador del sorteo</p>
+            </div>
+        </div>
+
+        <!-- Sección de Pagos -->
+        <div class="payment-section">
+            <h2>💳 Métodos de Pago</h2>
+            <p>Realiza tu pago de forma segura a través de cualquiera de estos métodos móviles verificados:</p>
+            
+                        <div class="payment-methods">
+                <div class="payment-method">
+                    <h4>📱 Pago Móvil</h4>
+                    <div class="number">0412-123-4567</div>
+                    <div class="bank">Banco de Venezuela</div>
+                    <p>Titular: María González</p>
+                    <p><strong>Cédula:</strong> V-12.345.678</p>
+                </div>
+            </div>
+            
+            <div class="important-note">
+                <p><strong>⚠️ Importante:</strong> Después de realizar el pago, envía el comprobante con tu nombre completo y número de boleto deseado para confirmar tu participación</p>
+            </div>
+        </div>
+
+        <!-- Sección de Premios -->
+        <div class="prizes-section">
+            <h2>🏆 Premio a Ganar</h2>
+            <div class="prize-list">
+                <div class="prize-item">
+                    <div class="position">🥇 Premio Principal</div>
+                    <div class="amount">$5,000 USD</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Contacto -->
+        <div class="contact-section">
+            <h2>📞 Información de Contacto</h2>
+            <p>Para más información o para confirmar tu participación, contáctanos a través de:</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>📱 WhatsApp</h4>
+                    <p>+58 412-123-4567</p>
+                </div>
+                
+                <div class="contact-item">
+                    <h4>📧 Email</h4>
+                    <p>rifa@ejemplo.com</p>
+                </div>
+                
+                <div class="contact-item">
+                    <h4>📱 Instagram</h4>
+                    <p>@rifa_premium</p>
+                </div>
+                
+                <div class="contact-item">
+                    <h4>📘 Facebook</h4>
+                    <p>Rifa Premium Oficial</p>
+                </div>
+            </div>
+            
+            <a href="https://wa.me/584121234567" class="cta-button">
+                🚀 ¡Participar Ahora!
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2024 Vagasorteo. Todos los derechos reservados.</p>
+            <p>Juego de azar autorizado. Participa responsablemente. Términos y condiciones aplican.</p>
+        </div>
+    </div>
+</body>
+</html>
